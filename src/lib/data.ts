@@ -4,13 +4,13 @@ export const profile = {
   name: "Kazi Abdul Halim Sunny",
   short: "Kazi Abdul Halim Sunny",
   initials: "KS",
-  title: "Full Stack Developer · Laravel & Vue.js",
+  title: "AI Engineer · Full Stack Developer",
   roles: [
+    "AI Engineer",
     "Full Stack Developer",
-    "Laravel & Vue.js Developer",
-    "Python (FastAPI, Django) Developer",
+    "RAG & LLM App Builder",
+    "Python (FastAPI) Developer",
     "Flutter App Builder",
-    "AI & RAG Builder",
   ],
   location: "Sylhet, Bangladesh",
   email: "kaziabdulhalimsunny01@gmail.com",
@@ -18,7 +18,7 @@ export const profile = {
   githubUrl: "https://github.com/kazihalim00",
   linkedinUrl: "https://www.linkedin.com/in/kazisunny/",
   summary:
-    "Full-stack developer who loves turning real-world problems into simple, reliable software. Certified in Laravel and Vue.js, I also build with Python (FastAPI, Django) and Flutter, taking applications from database design to user interface. After testing and troubleshooting live SaaS products, I am now growing into test automation with Playwright and TypeScript.",
+    "AI engineer and full stack developer who builds AI products people can trust. I build retrieval-augmented (RAG) systems that cite their sources and say \"not found\" instead of guessing, like CaseLens AI for legal documents and my Noor-AI thesis, and I ship full products end to end, like PharmaCareBD, a SaaS with 30+ live clients. I work across the stack, from LLM APIs, vector search and evaluation to databases, REST APIs and clean interfaces, and I back my work with automated tests.",
   cv: {
     developer: "/cv/Kazi_Sunny_CV_Developer.pdf",
   },
@@ -27,7 +27,7 @@ export const profile = {
 export const stats = [
   { value: 3.96, decimals: 2, suffix: "", label: "CGPA out of 4.00" },
   { value: 470, decimals: 0, suffix: "K+", label: "Passages indexed in my thesis search engine" },
-  { value: 100, decimals: 0, suffix: "+", label: "Routes built in Tazkiyah, my Laravel platform" },
+  { value: 30, decimals: 0, suffix: "+", label: "Live clients on PharmaCareBD, my SaaS" },
   { value: 200, decimals: 0, suffix: "+", label: "Students reached through workshops" },
 ];
 
@@ -92,6 +92,21 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    name: "CaseLens AI",
+    tagline: "Legal document assistant that cites or abstains",
+    description:
+      "Upload case PDFs and ask questions in plain language. Answers come only from the case's documents, cite the exact page with the source text, and say \"not found\" instead of guessing. Also writes plain-English client briefs, case timelines, deadline lists and contract risk reviews.",
+    tags: ["Python", "FastAPI", "ChromaDB", "Groq LLM", "Pydantic", "Docker"],
+    category: ["AI", "Python"],
+    badge: "Live demo",
+    links: [
+      { label: "Live demo", href: "https://caselens-ai.onrender.com/" },
+      { label: "Code", href: "https://github.com/kazihalim00/caselens-ai" },
+    ],
+    highlights: ["Page-cited answers, no guessing", "Case timeline & risk review", "45 tests, CI, Docker"],
+    accent: "from-indigo-400 to-sky-400",
+  },
   {
     name: "PharmaCareBD",
     tagline: "Business management SaaS, live with 30+ clients",
@@ -205,6 +220,17 @@ export const projects: Project[] = [
 ];
 
 export const skills = {
+  "AI Engineering": [
+    "RAG pipelines",
+    "LLM APIs (Groq, Gemini)",
+    "Vector databases (ChromaDB)",
+    "Embeddings",
+    "BM25 & rerankers",
+    "Prompt design",
+    "Structured JSON output",
+    "LLM evaluation",
+    "OCR",
+  ],
   Development: [
     "PHP",
     "Laravel",
@@ -223,10 +249,10 @@ export const skills = {
 };
 
 export const learning = [
+  { name: "CaseLens AI (legal RAG)", stage: "Shipped" },
   { name: "Noor-AI thesis (RAG, FastAPI)", stage: "Building now" },
-  { name: "Tazkiyah LMS (Laravel)", stage: "Building now" },
-  { name: "Noor-AI companion app (Flutter)", stage: "Shipped" },
-  { name: "TypeScript & Next.js", stage: "Leveling up" },
+  { name: "AI agents & tool use", stage: "Leveling up" },
+  { name: "TypeScript & React", stage: "Leveling up" },
 ];
 
 export const leadership: { role: string; org: string; period: string; cert?: string }[] = [

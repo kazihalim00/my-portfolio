@@ -44,7 +44,7 @@ const codeLines: Tok[][] = [
   [[P, ""]],
   [[K, "  public function "], [F, "stack"], [P, "(): "], [K, "array"]],
   [[P, "  {"]],
-  [[K, "    return "], [P, "["], [S, "'Laravel'"], [P, ", "], [S, "'Vue'"], [P, ", "], [S, "'Python'"], [P, ", "], [S, "'Flutter'"], [P, "];"]],
+  [[K, "    return "], [P, "["], [S, "'RAG'"], [P, ", "], [S, "'LLMs'"], [P, ", "], [S, "'Python'"], [P, ", "], [S, "'Laravel'"], [P, "];"]],
   [[P, "  }"]],
   [[P, ""]],
   [[C, "  // ships features, tests them too"]],
@@ -133,7 +133,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
             </span>
-            Open to Full Stack / Laravel developer roles
+            Open to AI Engineer / Full Stack roles
           </motion.div>
 
           <motion.h1
@@ -144,10 +144,10 @@ export function Hero() {
           >
             Hi, I&apos;m <span className="gradient-text">Kazi Abdul Halim Sunny</span>.
             <br />
-            I build web apps
+            I build AI apps
             <br className="hidden sm:block" /> that{" "}
             <span className="relative whitespace-nowrap">
-              don&apos;t break
+              don&apos;t guess
               <svg viewBox="0 0 200 12" className="absolute -bottom-1 left-0 w-full text-brand/70" preserveAspectRatio="none" aria-hidden>
                 <path d="M2 8 Q 25 2, 50 8 T 100 8 T 150 8 T 198 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
               </svg>
@@ -170,7 +170,7 @@ export function Hero() {
             transition={{ delay: 0.4 }}
             className="mt-4 max-w-xl text-muted"
           >
-            Full stack developer working with Laravel, Vue.js, Python and Flutter, from database design to polished UI, with a tester&apos;s eye for quality. This site is a playground: explore my projects, play dev games or type into the terminal.
+            AI engineer and full stack developer. I build RAG systems that answer from real sources and cite them, and full products from database to polished UI, with a tester&apos;s eye for quality. This site is a playground: explore my projects, play dev games or type into the terminal.
           </motion.p>
 
           <motion.div

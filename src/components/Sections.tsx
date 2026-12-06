@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, Briefcase, ExternalLink, GraduationCap, Users, Download, FlaskConical, CodeXml } from "lucide-react";
+import { Award, Briefcase, ExternalLink, GraduationCap, Users, Download, FlaskConical, CodeXml, Sparkles } from "lucide-react";
+import Image from "next/image";
 import { education, experience, leadership, learning, profile, projects, skills, stats, type Project } from "@/lib/data";
 import { CountUp, Reveal, Section, SpotlightCard } from "./ui";
 
@@ -171,11 +172,82 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
+const caseLensSteps = [
+  { n: "1", t: "Read", d: "PDFs split into page-tagged, overlapping chunks" },
+  { n: "2", t: "Find", d: "Vector search inside one case only" },
+  { n: "3", t: "Answer", d: "LLM must cite the page or say \"not found\"" },
+  { n: "4", t: "Verify", d: "Exact source text shown under every answer" },
+];
+
+function FeaturedCaseLens() {
+  return (
+    <Reveal className="mb-10">
+      <SpotlightCard className="overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400" />
+        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:items-center [&>*]:min-w-0">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip border-brand/30 bg-brand/10 text-brand">Featured · AI Engineering</span>
+              <span className="chip">Live</span>
+            </div>
+            <h3 className="mt-4 font-display text-2xl font-bold sm:text-3xl">CaseLens AI</h3>
+            <p className="mt-1 text-muted">A legal document assistant that answers only from your case files.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              Lawyers spend hours searching long PDFs for one clause or deadline. CaseLens answers questions in plain language, cites the
+              exact page with the source text, and says &quot;not found&quot; instead of guessing. It also writes plain-English client
+              briefs, builds dated case timelines and reviews contracts for one-sided clauses.
+            </p>
+            <ol className="mt-5 grid gap-2 sm:grid-cols-2">
+              {caseLensSteps.map((s) => (
+                <li key={s.n} className="flex gap-3 rounded-lg border border-line/10 bg-surface/50 p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-xs font-bold text-brand">{s.n}</span>
+                  <span className="text-sm">
+                    <b className="font-semibold">{s.t}.</b> <span className="text-muted">{s.d}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {["Python", "FastAPI", "ChromaDB", "Groq LLM", "Pydantic", "pytest", "Docker", "Render"].map((t) => (
+                <span key={t} className="chip">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="https://caselens-ai.onrender.com/" target="_blank" rel="noreferrer" className="btn-primary">
+                Try the live demo <ExternalLink size={14} />
+              </a>
+              <a href="https://github.com/kazihalim00/caselens-ai" target="_blank" rel="noreferrer" className="btn-ghost">
+                Read the code <ExternalLink size={14} />
+              </a>
+            </div>
+            <p className="mt-3 text-xs text-muted">Tip: click &quot;Try a sample contract&quot; in the demo. Free hosting may take a minute to wake up.</p>
+          </div>
+          <a href="https://caselens-ai.onrender.com/" target="_blank" rel="noreferrer" className="group block">
+            <div className="overflow-hidden rounded-xl border border-line/10 shadow-2xl shadow-brand/10 transition-transform duration-300 group-hover:-translate-y-1">
+              <Image
+                src="/projects/caselens-ai.png"
+                alt="CaseLens AI workspace showing a page-cited answer, its source text and a plain-English client brief"
+                width={1440}
+                height={900}
+                sizes="(min-width: 1024px) 520px, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+          </a>
+        </div>
+      </SpotlightCard>
+    </Reveal>
+  );
+}
+
 export function Projects() {
   const [f, setF] = useState<(typeof filters)[number]>("All");
   const list = projects.filter((p) => f === "All" || p.category.includes(f));
   return (
     <Section id="projects" eyebrow="03 · Projects" title="Things I have built" intro="Filter by stack. Hover a card to tilt it.">
+      <FeaturedCaseLens />
       <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
         {filters.map((x) => (
           <button
@@ -315,12 +387,18 @@ export function Skills() {
   const [hovered, setHovered] = useState<string | null>(null);
   return (
     <Section id="skills" eyebrow="04 · Skills" title="Toolbox" intro="What I build with every day, plus the testing skills I bring to every project.">
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {(Object.entries(skills) as [string, string[]][]).map(([group, list], gi) => (
           <Reveal key={group} delay={gi * 0.08}>
             <SpotlightCard className="h-full p-6">
               <div className="flex items-center gap-2">
-                {group === "Quality" ? <FlaskConical size={18} className="text-brand" /> : <CodeXml size={18} className="text-brand2" />}
+                {group === "Quality" ? (
+                  <FlaskConical size={18} className="text-brand" />
+                ) : group === "AI Engineering" ? (
+                  <Sparkles size={18} className="text-brand" />
+                ) : (
+                  <CodeXml size={18} className="text-brand2" />
+                )}
                 <h3 className="font-display text-lg font-semibold">{group}</h3>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">

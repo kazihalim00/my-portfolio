@@ -53,7 +53,7 @@ const firstMonth = [
   { when: "Week 4", what: "Own a feature, document it and help review others' work." },
 ];
 
-const fits = ["Full Stack Developer", "Laravel / PHP Developer", "Python (FastAPI) Developer", "Flutter Developer"];
+const fits = ["AI Engineer", "Full Stack Developer", "Python (FastAPI) Developer", "Laravel / PHP Developer"];
 
 export function Hire() {
   const [copied, setCopied] = useState(false);
