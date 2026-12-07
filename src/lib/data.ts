@@ -18,7 +18,7 @@ export const profile = {
   githubUrl: "https://github.com/kazihalim00",
   linkedinUrl: "https://www.linkedin.com/in/kazisunny/",
   summary:
-    "AI engineer and full stack developer who builds AI products people can trust. I build retrieval-augmented (RAG) systems that cite their sources and say \"not found\" instead of guessing, like CaseLens AI for legal documents and my Noor-AI thesis, and I ship full products end to end, like PharmaCareBD, a SaaS with 30+ live clients. I work across the stack, from LLM APIs, vector search and evaluation to databases, REST APIs and clean interfaces, and I back my work with automated tests.",
+    "Full stack developer growing into an AI engineer. I care most about AI that people can trust: systems that answer from real sources, show where every answer comes from, and say \"I don't know\" instead of guessing. I work with retrieval (RAG), search and ranking, LLM APIs and evaluation. As a full stack developer I build web apps end to end with Laravel, PHP and MySQL, from database design and REST APIs to clean interfaces, backed by automated tests.",
   cv: {
     developer: "/cv/Kazi_Sunny_CV_Developer.pdf",
   },
@@ -93,19 +93,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "CaseLens AI",
-    tagline: "Legal document assistant that cites or abstains",
+    name: "Noor-AI",
+    tagline: "Cite-or-abstain Islamic question answering",
     description:
-      "Upload case PDFs and ask questions in plain language. Answers come only from the case's documents, cite the exact page with the source text, and say \"not found\" instead of guessing. Also writes plain-English client briefs, case timelines, deadline lists and contract risk reviews.",
-    tags: ["Python", "FastAPI", "ChromaDB", "Groq LLM", "Pydantic", "Docker"],
-    category: ["AI", "Python"],
-    badge: "Live demo",
-    links: [
-      { label: "Live demo", href: "https://caselens-ai.onrender.com/" },
-      { label: "Code", href: "https://github.com/kazihalim00/caselens-ai" },
-    ],
-    highlights: ["Page-cited answers, no guessing", "Case timeline & risk review", "45 tests, CI, Docker"],
-    accent: "from-indigo-400 to-sky-400",
+      "My thesis: answers questions in Bangla, Banglish and English by quoting trusted sources word-for-word with links, and declines when evidence is weak. Hybrid retrieval (BM25, BGE-M3 embeddings, a Banglish sound index, RRF and a cross-encoder reranker) over 470,321 passages; the LLM only interprets the question.",
+    tags: ["Python", "FastAPI", "BGE-M3", "Reranker", "Laravel", "MySQL"],
+    category: ["Python", "AI", "Laravel"],
+    badge: "Thesis",
+    links: [],
+    highlights: ["140-question benchmark (NoorBench)", "13-configuration evaluation harness", "Laravel blind A/B portal for scholars"],
+    accent: "from-emerald-400 to-cyan-400",
   },
   {
     name: "PharmaCareBD",
@@ -120,18 +117,6 @@ export const projects: Project[] = [
     accent: "from-sky-400 to-emerald-400",
   },
   {
-    name: "Noor-AI",
-    tagline: "Cite-or-abstain Islamic question answering",
-    description:
-      "My thesis: a hybrid search engine (BM25 + embeddings + reranker) over 470,321 passages in Bangla, Banglish and English. It quotes sources word-for-word and declines to answer when evidence is weak.",
-    tags: ["Python", "FastAPI", "Laravel", "MySQL", "RAG"],
-    category: ["Python", "AI", "Laravel"],
-    badge: "Thesis",
-    links: [],
-    highlights: ["140-question benchmark (NoorBench)", "13-configuration evaluation harness", "Laravel blind A/B portal for scholars"],
-    accent: "from-emerald-400 to-cyan-400",
-  },
-  {
     name: "Tazkiyah",
     tagline: "Islamic learning & community platform",
     description: "A community feed, habit tracker, quizzes, real-time chat and an LMS with an AI assistant, across 100+ routes.",
@@ -141,6 +126,21 @@ export const projects: Project[] = [
     links: [{ label: "Live demo", href: "https://tazkiyah-lms-backend.onrender.com/" }],
     highlights: ["100+ routes", "Real-time chat", "AI learning assistant"],
     accent: "from-violet-400 to-fuchsia-400",
+  },
+  {
+    name: "CaseLens AI",
+    tagline: "Legal document assistant that cites or abstains",
+    description:
+      "A RAG app for legal PDFs: upload case PDFs, ask questions, and get answers with page citations, or \"not found\" when the documents don't say.",
+    tags: ["Python", "FastAPI", "ChromaDB", "Groq LLM", "Pydantic", "Docker"],
+    category: ["AI", "Python"],
+    badge: "Live demo",
+    links: [
+      { label: "Live demo", href: "https://caselens-ai.onrender.com/" },
+      { label: "Code", href: "https://github.com/kazihalim00/caselens-ai" },
+    ],
+    highlights: ["Page-cited answers", "Tested with a mocked LLM, CI"],
+    accent: "from-indigo-400 to-sky-400",
   },
   {
     name: "Noor-AI Companion App",
@@ -250,7 +250,7 @@ export const skills = {
 
 export const learning = [
   { name: "CaseLens AI (legal RAG)", stage: "Shipped" },
-  { name: "Noor-AI thesis (RAG, FastAPI)", stage: "Building now" },
+  { name: "Noor-AI thesis (hybrid retrieval, evaluation)", stage: "Building now" },
   { name: "AI agents & tool use", stage: "Leveling up" },
   { name: "TypeScript & React", stage: "Leveling up" },
 ];

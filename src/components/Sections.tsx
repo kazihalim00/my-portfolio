@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Award, Briefcase, ExternalLink, GraduationCap, Users, Download, FlaskConical, CodeXml, Sparkles } from "lucide-react";
-import Image from "next/image";
 import { education, experience, leadership, learning, profile, projects, skills, stats, type Project } from "@/lib/data";
 import { CountUp, Reveal, Section, SpotlightCard } from "./ui";
 
@@ -172,70 +171,66 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-const caseLensSteps = [
-  { n: "1", t: "Read", d: "PDFs split into page-tagged, overlapping chunks" },
-  { n: "2", t: "Find", d: "Vector search inside one case only" },
-  { n: "3", t: "Answer", d: "LLM must cite the page or say \"not found\"" },
-  { n: "4", t: "Verify", d: "Exact source text shown under every answer" },
+const noorSteps = [
+  { n: "1", t: "Understand", d: "LLM only classifies the question and rewrites it into clear Bangla" },
+  { n: "2", t: "Search", d: "BM25 + BGE-M3 embeddings + Banglish sound index, fused with RRF" },
+  { n: "3", t: "Rerank", d: "Cross-encoder reads question and passage together" },
+  { n: "4", t: "Quote", d: "Exact sentences from the source, checked by a guard, with links" },
+  { n: "5", t: "Abstain", d: "Declines to answer when the evidence is weak" },
 ];
 
-function FeaturedCaseLens() {
+const noorStats = [
+  { v: "470,321", l: "passages" },
+  { v: "3", l: "languages (Bangla, Banglish, English)" },
+  { v: "140", l: "question benchmark" },
+];
+
+function FeaturedNoorAI() {
   return (
     <Reveal className="mb-10">
       <SpotlightCard className="overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400" />
         <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:items-center [&>*]:min-w-0">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="chip border-brand/30 bg-brand/10 text-brand">Featured · AI Engineering</span>
-              <span className="chip">Live</span>
+              <span className="chip border-brand/30 bg-brand/10 text-brand">Featured · B.Sc. Thesis</span>
+              <span className="chip">AI Engineering</span>
             </div>
-            <h3 className="mt-4 font-display text-2xl font-bold sm:text-3xl">CaseLens AI</h3>
-            <p className="mt-1 text-muted">A legal document assistant that answers only from your case files.</p>
+            <h3 className="mt-4 font-display text-2xl font-bold sm:text-3xl">Noor-AI</h3>
+            <p className="mt-1 text-muted">Cite-or-abstain Islamic question answering for Bangla, Banglish and English.</p>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Lawyers spend hours searching long PDFs for one clause or deadline. CaseLens answers questions in plain language, cites the
-              exact page with the source text, and says &quot;not found&quot; instead of guessing. It also writes plain-English client
-              briefs, builds dated case timelines and reviews contracts for one-sided clauses.
+              In religious content a made-up quote is dangerous, so Noor-AI never lets an LLM write the answer. It finds the right passage,
+              quotes it word-for-word with its source and link, and says it doesn&apos;t know when the evidence is not strong enough. It is
+              measured on NoorBench, a labeled benchmark, with a 13-configuration evaluation harness and a Laravel portal where scholars
+              rate answers blind.
             </p>
-            <ol className="mt-5 grid gap-2 sm:grid-cols-2">
-              {caseLensSteps.map((s) => (
-                <li key={s.n} className="flex gap-3 rounded-lg border border-line/10 bg-surface/50 p-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-xs font-bold text-brand">{s.n}</span>
-                  <span className="text-sm">
-                    <b className="font-semibold">{s.t}.</b> <span className="text-muted">{s.d}</span>
-                  </span>
-                </li>
+            <div className="mt-5 grid grid-cols-3 gap-2">
+              {noorStats.map((x) => (
+                <div key={x.l} className="rounded-lg border border-line/10 bg-surface/50 p-3">
+                  <div className="font-display text-lg font-bold text-brand">{x.v}</div>
+                  <div className="text-xs text-muted">{x.l}</div>
+                </div>
               ))}
-            </ol>
+            </div>
             <div className="mt-5 flex flex-wrap gap-1.5">
-              {["Python", "FastAPI", "ChromaDB", "Groq LLM", "Pydantic", "pytest", "Docker", "Render"].map((t) => (
+              {["Python", "FastAPI", "BM25", "BGE-M3", "Cross-encoder", "Gemini", "Laravel", "MySQL"].map((t) => (
                 <span key={t} className="chip">
                   {t}
                 </span>
               ))}
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="https://caselens-ai.onrender.com/" target="_blank" rel="noreferrer" className="btn-primary">
-                Try the live demo <ExternalLink size={14} />
-              </a>
-              <a href="https://github.com/kazihalim00/caselens-ai" target="_blank" rel="noreferrer" className="btn-ghost">
-                Read the code <ExternalLink size={14} />
-              </a>
-            </div>
-            <p className="mt-3 text-xs text-muted">Tip: click &quot;Try a sample contract&quot; in the demo. Free hosting may take a minute to wake up.</p>
+            <p className="mt-4 text-xs text-muted">Team thesis project; the code is private.</p>
           </div>
-          <a href="https://caselens-ai.onrender.com/" target="_blank" rel="noreferrer" className="group block">
-            <div className="overflow-hidden rounded-xl border border-line/10 shadow-2xl shadow-brand/10 transition-transform duration-300 group-hover:-translate-y-1">
-              <Image
-                src="/projects/caselens-ai.png"
-                alt="CaseLens AI workspace showing a page-cited answer, its source text and a plain-English client brief"
-                width={1440}
-                height={900}
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-          </a>
+          <ol className="grid gap-2">
+            {noorSteps.map((s) => (
+              <li key={s.n} className="flex gap-3 rounded-lg border border-line/10 bg-surface/50 p-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 font-mono text-xs font-bold text-brand">{s.n}</span>
+                <span className="text-sm">
+                  <b className="font-semibold">{s.t}.</b> <span className="text-muted">{s.d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </SpotlightCard>
     </Reveal>
@@ -247,7 +242,7 @@ export function Projects() {
   const list = projects.filter((p) => f === "All" || p.category.includes(f));
   return (
     <Section id="projects" eyebrow="03 · Projects" title="Things I have built" intro="Filter by stack. Hover a card to tilt it.">
-      <FeaturedCaseLens />
+      <FeaturedNoorAI />
       <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
         {filters.map((x) => (
           <button

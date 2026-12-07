@@ -36,7 +36,7 @@ test.describe("portfolio", () => {
     await page.goto("/");
     const projects = page.locator("#projects");
     await projects.getByRole("tab", { name: "Python" }).click();
-    await expect(projects.getByRole("heading", { name: "Noor-AI", exact: true })).toBeVisible();
+    await expect(projects.getByRole("heading", { name: "Python LAN Chat System" })).toBeVisible();
     await expect(projects.getByRole("heading", { name: "House Rent Management System" })).toHaveCount(0);
   });
 });
